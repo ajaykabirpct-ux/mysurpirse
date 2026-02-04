@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sach Batao</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #e0f7fa; /* Light Blue background */
+            font-family: 'Comic Sans MS', 'Arial', sans-serif; /* Thoda funny font */
+            margin: 0;
+            overflow: hidden; /* Scroll band taaki button bahar na jaye */
+            touch-action: none; /* Mobile zoom wagera band */
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10; /* Content upar rahe */
+        }
+
+        h1 {
+            color: #00796b;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            padding: 0 20px;
+            line-height: 1.4;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: transform 0.1s;
+             -webkit-tap-highlight-color: transparent; /* Mobile tap color hatana */
+        }
+
+        /* YES Button - Green & Fixed in center area */
+        #yesBtn {
+            background-color: #4CAF50;
+            color: white;
+        }
+        #yesBtn:active { transform: scale(0.95); }
+
+        /* NO Button - Red & Movable */
+        #noBtn {
+            background-color: #f44336;
+            color: white;
+            position: fixed; /* Screen par kahin bhi jane ke liye */
+            /* Shuru mein Yes ke paas hi rakhte hain */
+            top: 60%; 
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Result wala page */
+        .result-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: #ffecb3; /* Yellowish background */
+            text-align: center;
+            padding: 20px;
+        }
+        .result-img {
+            width: 80%;
+            max-width: 300px;
+            border-radius: 20px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainContent">
+        <h1>Kya tum pagal ho? 🤪</h1>
+        
+        <button class="btn" id="yesBtn">Ha</button>
+        
+        <button class="btn" id="noBtn">Nahi</button>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById("noBtn");
+        const yesBtn = document.getElementById("yesBtn");
+
+        // --- MOBILE KE LIYE SABSE ZAROORI CODE ---
+        // 'touchstart' ko passive: false ke sath use kar rahe hain
+        // taaki hum touch ko cancel karke button ko move kar sakein.
+        noBtn.addEventListener('touchstart', function(e) {
+            e.preventDefault(); // Ye line click hone se rokti hai
+            moveButton();
+        }, { passive: false });
+
+        // PC/Laptop ke liye backup
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('click', moveButton); // Agar galti se click ho bhi jaye to bhi bhaage
+
+        function moveButton() {
+            // Screen ki available width/height nikalo
+            const maxWidth = window.innerWidth - noBtn.offsetWidth;
+            const maxHeight = window.innerHeight - noBtn.offsetHeight;
+
+            // Random position calculate karo
+            const newX = Math.random() * maxWidth;
+            const newY = Math.random() * maxHeight;
+
+            // Button ko nayi jagah bhejo
+            noBtn.style.left = newX + "px";
+            noBtn.style.top = newY + "px";
+        }
+
+        // --- YES BUTTON KA KAAM ---
+        yesBtn.addEventListener('click', function() {
+            // Body ka pura content change kar do
+            document.body.innerHTML = `
+                <div class="result-container">
+                    <h1 style="color: #d32f2f; font-size: 2.2rem;">Mujhe pata tha bandariya ho! 🤣🤣🐒</h1>
+                    <p style="font-size: 1.3rem;">Sach accept karne ke liye thanks! 👇</p>
+                    <img src="https://media.giphy.com/media/xT5LMHxhOfscxPfIfm/giphy.gif" alt="Funny Monkey" class="result-img">
+                </div>
+            `;
+        });
+    </script>
+
+</body>
+</html>
